@@ -257,7 +257,13 @@ impl Renderer {
         // Activate regular state again.
         unsafe {
             // Reset blending strategy.
-            gl::BlendFunc(gl::SRC1_COLOR, gl::ONE_MINUS_SRC1_COLOR);
+            let dual_source = match &self.text_renderer {
+                TextRendererProvider::Glsl3(_) => true,
+                TextRendererProvider::Gles2(renderer) => renderer.dual_source_blending(),
+            };
+            if dual_source {
+                gl::BlendFunc(gl::SRC1_COLOR, gl::ONE_MINUS_SRC1_COLOR);
+            }
 
             // Restore viewport with padding.
             self.set_viewport(size_info);

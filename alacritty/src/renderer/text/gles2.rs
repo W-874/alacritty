@@ -37,6 +37,10 @@ pub struct Gles2Renderer {
 }
 
 impl Gles2Renderer {
+    pub(in crate::renderer) fn dual_source_blending(&self) -> bool {
+        self.dual_source_blending
+    }
+
     pub fn new(allow_dsb: bool, is_gles_context: bool) -> Result<Self, Error> {
         info!("Using OpenGL ES 2.0 renderer");
 
